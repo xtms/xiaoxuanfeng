@@ -1,6 +1,21 @@
-# 大模型推理与自动驾驶训练框架学习指南
+# AI Infra 知识库 · xiaoxuanfeng
 
-深入理解主流 LLM 推理框架与端到端自动驾驶 / 具身智能训练框架的架构设计与实现原理，涵盖 vLLM、vLLM-Ascend、nano-vLLM-NPU、SGLang 四大推理框架与 KV Cache、P/D 分离、KV Pool、服务调度、Mooncake 等推理专题，以及 **DeepInfer 剖面 + mini-DeepInfer 教学引擎**（14 课从一条请求读懂 DeepInfer 源码）、Voyager、DriveVLA-W0、Emu3、Pi-0.5、π0、MTR、UniAD、Cosmos-Framework 等训练框架的 **Pi-0.5 粒度**代码级逐步分析（每个关键点附真实源码 + 逐行解释 + 可点击跳转 GitHub 的文件路径）。
+以 **AI Infra 知识库** 为核心的端到端学习网站，内置 [AIInfraGuide](https://github.com/caomaolufei/AIInfraGuide) 知识库（**108 篇教程 + 181 篇面试题 + 更新日志**），并整合了 **LLM 推理框架专题**、**DeepInfer 源码教学**、**自动驾驶 / 具身智能训练框架** 三大自有模块。
+
+- **AI Infra 知识库** — 学习路线 / 前置知识 / CUDA 算子优化 / 分布式训练 / 推理优化 五大分类共 108 篇教程，加上按「公司 tier → 公司 → 面试题」分组的 181 篇面试宝典。
+- **LLM 推理** — vLLM、vLLM-Ascend、nano-vLLM-NPU、SGLang 四大推理框架，与 KV Cache、KV Pool、P/D 分离、服务调度、Mooncake 等专题的 **Pi-0.5 粒度**源码级分析（每个关键点附真实源码 + 逐行解释 + 可点击跳转 GitHub 的文件路径）。
+- **DeepInfer** — DeepInfer 剖面（8 页静态教学站，固定 commit `5537415`）+ mini-DeepInfer 教学引擎（14 课从一条请求读懂 DeepInfer 源码）。
+- **自动驾驶 / 具身智能** — Voyager、DriveVLA-W0、Emu3、Pi-0.5、π0、MTR、UniAD、Cosmos-Framework 等训练框架的代码级逐步分析。
+
+## 功能特性
+
+- **顶部导航**（知识库 / 前置知识 / CUDA / 推理优化 / 分布式 / 面试宝典 / LLM推理 / DeepInfer / 自动驾驶）作为主导航，随所在区段自动高亮。
+- **侧边栏联动**：左侧侧边栏跟随顶部菜单，显示当前区段子目录（AIInfra 分类章节树 / 三大模块各自目录）；直接输入 URL 或站内跳转也会自动切到对应子目录并展开当前章节。
+- **全站搜索**：顶部搜索框实时检索教程与面试题，下拉结果一键跳转。
+- **明暗主题**：🌙/☀️ 一键切换，记忆选择并跟随系统偏好（`index.html` 首帧防闪烁脚本避免刷新闪白）。
+- **渲染能力**：KaTeX 公式、Mermaid 图（可缩放拖拽）、代码块一键复制、图片懒加载、「参考资料」小节聚合。
+- **页面导出**：任意内容页一键导出 PDF / HTML / Markdown。
+- **性能**：内容页全部路由级代码分割，首屏只加载通用壳。
 
 ## 快速开始
 
@@ -9,222 +24,301 @@ npm install
 npm run dev
 ```
 
-顶部导航作为主导航（知识库 / 前置知识 / CUDA / 推理优化 / 分布式 / 面试宝典 / LLM推理 / DeepInfer / 自动驾驶），随所在区段自动高亮；左侧侧边栏**跟随顶部菜单联动**，显示当前区段的子目录（AIInfra 分类章节树 / 三个模块各自目录）。全站支持**浅色/深色主题**切换（顶部导航 🌙/☀️ 按钮，记忆选择并跟随系统偏好）。
+## 内容总览
+
+### AI Infra 知识库
+
+嵌入 [AIInfraGuide](https://github.com/caomaolufei/AIInfraGuide) 知识库内容，`import.meta.glob` 全量加载 markdown 并建索引：
+
+| 分类 | 数量 | 说明 |
+|------|------|------|
+| AIInfra 学习路线 | 1 | 系统化学习路径与知识图谱 |
+| 前置知识 | 20 | GPU 硬件、编程语言、数学、Transformer、PyTorch、集合通信 |
+| CUDA 编程与算子优化 | 24 | CUDA 编程模型、Reduce/GEMM/Softmax/Attention 算子、AI 编译器、性能工具链 |
+| 分布式训练 | 17 | 数据并行、ZeRO、张量/流水线并行、3D 并行、MoE |
+| 推理优化 | 46 | 推理引擎核心技术、nano-vllm 源码、量化、投机解码、PD 解耦、端侧推理 |
+| 面试宝典 | 181 | 覆盖 65 家公司，按 T0–T5 + 综合 tier 分级（面试题 / 实习 / 校招 / 社招） |
+| 更新日志 | 1 | AIInfraGuide 内容更新记录 |
+
+### 推理框架专题
+
+自研源码级专题（`Pi-0.5 粒度`：附真实源码 + 逐行解释 + GitHub 跳转链接），涵盖四大推理框架与 KV Cache、KV Pool、P/D 分离、服务调度、调度器网关、Mooncake、Attention 精读、学习资料索引等 40+ 页面。
+
+### DeepInfer 教学
+
+- **DeepInfer 剖面** — iframe 嵌入 `public/deepinfer-explained/` 静态教学站（8 个 HTML 页：整机剖面 / 请求与调度 / 运行时与异步 / 模型与注意力 / 采样与结构 / 测量与效率 / 生产恢复 / 整机图谱）。
+- **mini-DeepInfer 教学引擎** — 面向 Ascend 910C 的精简教学推理引擎，14 课从一条请求读懂 DeepInfer 源码。
+- **nano-vLLM → DeepInfer** — 34 节增量改写学习路线（从 nano-vllm 一个 PR 一个 PR 改写成 DeepInfer）。
+
+### 训练框架分析
+
+8 大框架代码级分析：Voyager、DriveVLA-W0、Emu3、Pi-0.5、π0、MTR、UniAD、Cosmos-Framework，每个关键点附真实源码与可点击跳转 GitHub 的文件路径。
 
 ## 项目结构
 
 ```
 xiaoxuanfeng/
-├── index.html
+├── index.html                  # 入口（防闪烁主题脚本 + 站点标题）
 ├── package.json
 ├── vite.config.ts
 ├── public/
-│   ├── inferflux/                 # 3D / 交互可视化静态页（模型结构、Transformer、P/D 模拟器等）
-│   ├── deepinfer-explained/       # DeepInfer 剖面静态站（8 个 HTML 教学页，无构建依赖）
-│   └── images/                    # AIInfra 知识库文章配图（120+ 张，含 quantization / inference-engine 等 5 个子目录）
+│   ├── inferflux/              # 3D / 交互可视化静态页（模型结构、Transformer、P/D 模拟器等）
+│   ├── deepinfer-explained/    # DeepInfer 剖面静态站（8 个 HTML 教学页，无构建依赖）
+│   └── images/                 # AIInfra 知识库文章配图（120+ 张，含 quantization / inference-engine 等 5 个子目录）
 ├── src/
-│   ├── main.tsx                   # 应用入口
-│   ├── App.tsx                    # 路由配置（60+ 条，无登录守卫，/login 重定向首页）
-│   ├── index.css                  # 全局样式（VitePress 设计令牌，支持深色主题）
+│   ├── main.tsx                # 应用入口（手动关闭滚动位置恢复）
+│   ├── App.tsx                 # 路由配置（60+ 条，路由级代码分割，/login 与未知路径重定向首页）
+│   ├── index.css               # 全局样式（VitePress 设计令牌，支持深色主题）
 │   ├── components/
-│   │   ├── Layout.tsx             # 顶部导航 + 跟随顶部菜单联动的侧边栏 + 右侧目录
-│   │   ├── Sidebar.tsx            # 侧边栏渲染（分组/子项/搜索过滤/激活态）
-│   │   ├── sidebarData.ts         # 侧边栏菜单数据（纯数据模块）+ 路径/搜索工具
-│   │   ├── MermaidDiagram.tsx     # Mermaid 图表渲染（支持缩放/拖拽）
-│   │   ├── CodeBlock.tsx          # 代码块 / Callout / 外部链接 / 资源表格
-│   │   ├── TableOfContents.tsx    # 右侧目录自动生成
-│   │   ├── ExportButton.tsx       # 页面导出（PDF/HTML/Markdown）
-│   │   ├── BackToTop.tsx          # 回到顶部
-│   │   ├── PageHeader.tsx         # 页面头部（标题 / 日期 / 阅读时长 / 标签）
-│   │   ├── TopNav.tsx             # 顶部导航（模块链接 + 全站搜索 + 主题切换 + GitHub）
-│   │   ├── ThemeToggle.tsx        # 明暗主题切换（localStorage + 系统偏好）
-│   │   ├── MarkdownView.tsx       # AIInfra 文章渲染（KaTeX/Mermaid/复制按钮/参考资料聚合）
-│   │   └── LoadingSpinner.tsx     # 加载指示器
-│   ├── aiinfra/                   # AIInfra 知识库内容层与渲染管线
-│   │   ├── content/               # 复制的 markdown（guides/interview/posts，108+181+1）
-│   │   ├── markdown.ts            # marked + KaTeX + DOMPurify 渲染管线，链接/图片改写
-│   │   ├── content.ts             # import.meta.glob 加载与索引
-│   │   ├── metadata.ts            # 分类/模块/面试 tier 元数据与 URL 映射
-│   │   ├── sidebar.ts             # 动态生成 AIInfra 侧边栏（分类→章节→文章）
-│   │   └── types.ts / frontmatter.ts / grouping.ts
-│   ├── data/vllmQuickStart.ts     # vLLM 快速入门页文章数据（知乎专栏抓取）
-│   ├── utils/export.ts            # 页面导出工具（PDF / HTML / Markdown）
-│   └── pages/
-│       ├── HomePage.tsx           # 首页 — AIInfraGuide 风格 Hero + 分类卡片 + 学习路径
-│       ├── OverviewPage.tsx       # 总体架构 — 总览对比 + 模块分析
-│       ├── VLLMPage.tsx           # vLLM — PagedAttention + 核心模块
-│       ├── VLLMArchPage.tsx       # vLLM Arch — V1 架构详解
-│       ├── VLLMQuickStartPage.tsx # vLLM 快速入门
-│       ├── VLLMAscendPage.tsx     # vLLM-Ascend — 昇腾 NPU 硬件插件
-│       ├── NanoVLLMPage.tsx       # nano-vLLM-NPU — 精简教育推理引擎
-│       ├── SGLangPage.tsx         # SGLang — RadixAttention + 零开销调度
-│       ├── ComparisonPage.tsx     # 框架对比 — 多维度横向对比
-│       ├── AttentionCloseReadingPage.tsx  # Attention 机制精读
-│       ├── AttentionENPage.tsx     # Attention 论文 (EN)
-│       ├── InfraTechPage.tsx       # InfraTech — 推理基础设施
-│       ├── LLMLearningPage.tsx     # 推理框架学习资料 — GitHub 仓库 / 论文分类索引
-│       ├── Nanovllm2DeepinferPage.tsx # nano-vLLM → DeepInfer — 34 节增量改写学习路线
-│       ├── KVCachePage.tsx         # KV Cache — 原理 + 管理方案
-│       ├── SGLangKVCachePage.tsx   # SGLang KV Cache 机制
-│       ├── VLLMKVCachePage.tsx     # vLLM KV Cache 机制
-│       ├── KVCacheComparePage.tsx  # SGLang vs vLLM KV Cache 对比
-│       ├── KVPoolPage.tsx          # KV Pool 概览
-│       ├── MemCachePage.tsx        # Ascend MemCache
-│       ├── MooncakeKVPoolPage.tsx  # Mooncake KVPool (HIXL)
-│       ├── MooncakePage.tsx        # Mooncake 总览
-│       ├── PDSeparationPage.tsx    # P/D 分离
-│       ├── ServingSchedulerPage.tsx # 服务调度
-│       ├── VllmSchedulerPage.tsx    # vLLM 调度模块（V1 Scheduler）
-│       ├── SGLangSchedulerPage.tsx  # SGLang 调度模块（Radix Cache 调度器）
-│       ├── RouterPage.tsx          # AIBrix 服务调度器
-│       ├── SGLangGatewayPage.tsx   # SGLang Model Gateway — 纯 Rust 调度网关
-│       ├── VllmRouterPage.tsx      # vLLM Router — vLLM 版调度网关（fork）
-│       ├── DeepInferExplainedPage.tsx # DeepInfer 剖面 — iframe 嵌入 8 个静态教学页
-│       ├── DeepInferMiniPage.tsx   # mini-DeepInfer — 教学引擎整合页（十四课入口）
-│       ├── DeepInferLesson1..14Page.tsx # mini-DeepInfer 十四课（每课一个源码级页面）
-│       ├── AutoDriveHomePage.tsx   # 自动驾驶首页 — 8 大训练框架卡片 + 学习路径
-│       ├── AutoDriveOverviewPage.tsx # 自动驾驶总体架构
-│       ├── VoyagerPage.tsx         # Voyager — NVIDIA 端到端自动驾驶框架
-│       ├── DriveVLAW0Page.tsx      # DriveVLA-W0 — 华为 VLA 端到端大模型
-│       ├── Emu3Page.tsx            # Emu3 — 智源多模态大一统模型
-│       ├── Pi05Page.tsx            # Pi-0.5 — PI 通用机器人基础模型
-│       ├── Pi0Page.tsx             # π0 — PI 旗舰机器人基础模型
-│       ├── MTRPage.tsx             # MTR — Waymo 多模态轨迹预测
-│       ├── UniADPage.tsx           # UniAD — OpenDriveLab 端到端驾驶（CVPR 2023）
-│       ├── CosmosFrameworkPage.tsx # Cosmos-Framework — NVIDIA 世界模型训练基础设施
-│       ├── InferFlux3DPage.tsx     # 3D 可视化容器页（MiMo-V2.5 模型结构）
-│       ├── VisualizerPage.tsx      # 交互式可视化容器页（Transformer / 业务流程 / 架构对比）
-│       ├── aiinfra/AIInfraHomePage.tsx      # AIInfra 知识库首页 — Hero + 分类卡片 + 统计
-│       ├── aiinfra/ModuleLandingPage.tsx    # 模块落地页（前置知识/CUDA/分布式/推理优化）
-│       ├── aiinfra/AIInfraGuidePage.tsx     # 指南详情（面包屑 + MarkdownView + 上下篇）
-│       ├── aiinfra/InterviewIndexPage.tsx   # 面试宝典索引（tier→公司分组）
-│       ├── aiinfra/InterviewDetailPage.tsx  # 面试题详情
-│       ├── aiinfra/UpdateLogPage.tsx        # 更新日志
-│       └── LoginPage.tsx           # （已移除 — /login 重定向首页）
+│   │   ├── Layout.tsx          # 顶部导航 + 跟随顶部菜单联动的侧边栏 + 右侧目录
+│   │   ├── TopNav.tsx          # 顶部导航（模块链接 + 全站搜索 + 主题切换 + GitHub）
+│   │   ├── Sidebar.tsx         # 侧边栏渲染（分组/子项/搜索过滤/激活态）
+│   │   ├── sidebarData.ts      # 侧边栏菜单数据（纯数据模块）+ 路径/搜索工具
+│   │   ├── ThemeToggle.tsx     # 明暗主题切换（localStorage + 系统偏好）
+│   │   ├── MarkdownView.tsx    # AIInfra 文章渲染（KaTeX/Mermaid/复制按钮/参考资料聚合）
+│   │   ├── MermaidDiagram.tsx  # Mermaid 图表渲染（支持缩放/拖拽）
+│   │   ├── CodeBlock.tsx       # 代码块 / Callout / 外部链接 / 资源表格
+│   │   ├── TableOfContents.tsx # 右侧目录自动生成
+│   │   ├── ExportButton.tsx    # 页面导出（PDF/HTML/Markdown）
+│   │   ├── PageHeader.tsx      # 页面头部（标题 / 日期 / 阅读时长 / 标签）
+│   │   ├── AIInfraCategoryCard.tsx # 知识库分类卡片
+│   │   ├── BackToTop.tsx       # 回到顶部
+│   │   └── LoadingSpinner.tsx  # 加载指示器
+│   ├── aiinfra/                # AIInfra 知识库内容层与渲染管线
+│   │   ├── content/            # 复制的 markdown（guides/interview/posts，108+181+1）
+│   │   ├── markdown.ts         # marked 自定义 renderer + KaTeX + DOMPurify，图片/站内链接改写
+│   │   ├── content.ts          # import.meta.glob 加载、frontmatter 解析与索引
+│   │   ├── metadata.ts         # 分类/模块/面试 tier 元数据与 URL 映射
+│   │   ├── sidebar.ts          # 动态生成 AIInfra 侧边栏（分类→章节→文章 + 面试分组）
+│   │   ├── grouping.ts         # 章节分组
+│   │   ├── frontmatter.ts      # YAML frontmatter 解析
+│   │   └── types.ts
+│   ├── data/vllmQuickStart.ts  # vLLM 快速入门页文章数据（知乎专栏抓取）
+│   ├── utils/export.ts         # 页面导出工具（PDF / HTML / Markdown）
+│   └── pages/                  # 全部内容页（见「页面路由」）
+│       ├── HomePage.tsx        # 首页 — AIInfraGuide 风格 Hero + 统计 + 分类卡片 + 框架专题 + 学习路径
+│       ├── OverviewPage.tsx    # LLM 推理总体架构
+│       ├── VLLMPage.tsx / VLLMArchPage.tsx / VLLMQuickStartPage.tsx / VLLMAscendPage.tsx / NanoVLLMPage.tsx / SGLangPage.tsx / ComparisonPage.tsx
+│       ├── KVCachePage.tsx / SGLangKVCachePage.tsx / VLLMKVCachePage.tsx / KVCacheComparePage.tsx
+│       ├── KVPoolPage.tsx / MooncakeKVPoolPage.tsx / MemCachePage.tsx / MooncakePage.tsx
+│       ├── PDSeparationPage.tsx
+│       ├── ServingSchedulerPage.tsx / VllmSchedulerPage.tsx / SGLangSchedulerPage.tsx
+│       ├── RouterPage.tsx / SGLangGatewayPage.tsx / VllmRouterPage.tsx
+│       ├── AttentionCloseReadingPage.tsx / AttentionENPage.tsx / InfraTechPage.tsx
+│       ├── LLMLearningPage.tsx / Nanovllm2DeepinferPage.tsx
+│       ├── DeepInferExplainedPage.tsx / DeepInferMiniPage.tsx / DeepInferLesson1..14Page.tsx
+│       ├── AutoDriveHomePage.tsx / AutoDriveOverviewPage.tsx / VoyagerPage.tsx / DriveVLAW0Page.tsx / Emu3Page.tsx / Pi05Page.tsx / Pi0Page.tsx / MTRPage.tsx / UniADPage.tsx / CosmosFrameworkPage.tsx
+│       ├── InferFlux3DPage.tsx / VisualizerPage.tsx     # 3D / 交互可视化容器页
+│       └── aiinfra/
+│           ├── AIInfraHomePage.tsx      # 知识库首页 — Hero + 统计 + 分类卡片 + 面试宝典入口
+│           ├── ModuleLandingPage.tsx    # 模块落地页（前置知识/CUDA/分布式/推理优化）
+│           ├── AIInfraGuidePage.tsx     # 指南详情（面包屑 + MarkdownView + 上下篇）
+│           ├── InterviewIndexPage.tsx   # 面试宝典索引（tier→公司分组）
+│           ├── InterviewDetailPage.tsx  # 面试题详情
+│           ├── UpdateLogPage.tsx        # 更新日志
+│           └── NotFoundHint.tsx         # 404 提示
+└── scripts/                    # 开发期 smoke / e2e / 截图脚本（Playwright）
 ```
+
+## 核心架构
+
+### 路由与代码分割
+
+`App.tsx` 内所有内容页通过 `React.lazy` 做路由级代码分割，首屏只加载 `Layout` 与通用可视化壳。所有内容页直接公开访问（登录墙已移除）：`/login` 与未知路径统一重定向首页。
+
+### AIInfra 内容渲染管线
+
+```
+src/aiinfra/content/**/*.md
+  → import.meta.glob(?, { eager: true }) 全量加载
+  → frontmatter.ts 解析 YAML → content.ts 建索引（guides/interviews/posts）
+  → markdown.ts：marked 自定义 renderer
+      · KaTeX（$$…$$ 块级 + $…$ 行内，代码块内不误伤）
+      · Mermaid 代码块 → 交给 MermaidDiagram 渲染（可缩放拖拽）
+      · 图片 src 改写：/AIInfraGuide/images/… 与 …/public/images/… → /images/…
+      · 站内链接改写：/AIInfraGuide/<prefix>/<id> → /aiinfra/<prefix>/<id>
+      · 外链自动新窗口 + rel=noopener
+      · 最终 DOMPurify 净化
+```
+
+### 导航与侧边栏联动
+
+顶部导航（`TopNav.tsx`）9 个入口，按「tab 归属 / 路径前缀」判定高亮；`Layout` 根据当前路径调用 `getSidebarForPath()`（`aiinfra/sidebar.ts`）决定显示哪套子目录侧边栏：
+
+- `/deepinfer*` → DeepInfer 目录（剖面 8 页 + mini 十四课）
+- `/auto-drive*` → 自动驾驶目录（8 大训练框架）
+- `/aiinfra/interview*` → 面试宝典目录（tier → 公司 → 面试题）
+- `/aiinfra/prerequisites|cuda|distributed|inference` → 对应分类章节树
+- `/aiinfra*` → 完整知识树（学习路线 + 4 分类 + 面试 + 更新日志）
+- 其余 → LLM 推理目录
+
+### 主题
+
+`localStorage['color-theme']` + `prefers-color-scheme` 决定明暗；`index.html` 内联脚本在首帧前写入 `.dark` class 防闪烁；VitePress 设计令牌（CSS 变量）驱动全站配色。
 
 ## 侧边栏结构
 
-侧边栏**跟随顶部菜单联动**：点顶部哪个区段，左侧就显示哪个区段的子目录（知识库类顶部项显示 AIInfra 分类章节树，LLM推理 / DeepInfer / 自动驾驶 显示各自模块目录）。直接输入 URL 或站内跳转也会自动切到对应子目录并展开当前章节：
+### LLM 推理
 
 ```
 ┌─ LLM 推理（区段侧栏）─────────────────┐
-首页
-总体架构
+首页 / 总体架构
 vLLM
-├── vLLM
-├── vLLM Arch
-└── vLLM 快速入门
-vLLM-Ascend
-nano-vLLM-NPU
-SGLang
-框架对比
+├── vLLM / vLLM Arch / vLLM 快速入门
+vLLM-Ascend / nano-vLLM-NPU / SGLang / 框架对比
 KV Cache
-├── 概览
-├── SGLang KV Cache 机制
-├── vLLM KV Cache 机制
-└── SGLang vs vLLM 对比
+├── 概览 / SGLang KV Cache 机制 / vLLM KV Cache 机制 / SGLang vs vLLM 对比
 KV Pool
-├── 概览
-├── Mooncake KVPool
-└── Ascend MemCache
+├── 概览 / Mooncake KVPool / Ascend MemCache
 P/D 分离
 服务调度
-├── 概览
-├── vLLM 调度
-└── SGLang 调度
+├── 概览 / vLLM 调度 / SGLang 调度
 调度器
-├── AIBrix
-├── SGLang Model Gateway
-└── vLLM Router
-Mooncake
-Attention (精读)
-Attention (论文-EN)
-InfraTech
-推理框架学习资料
-nano-vLLM → DeepInfer
+├── AIBrix / SGLang Model Gateway / vLLM Router
+Mooncake / Attention (精读) / Attention (论文-EN) / InfraTech / 推理框架学习资料 / nano-vLLM → DeepInfer
 模型可视化
-├── LLM 业务处理视图
-├── GPT 架构 3D 透视 (external)
-├── MiMo-V2.5 模型结构 3D
-├── Qwen3.8 vs DeepSeek V4 架构 3D
-├── Transformer Explainer (GPT-2)
-├── Transformer + Speculative 3D (external)
-├── PD 分离模拟器 (external)
-└── vLLM P/D 分离模拟器 (external)
-└────────────────────────────────────────┘
-
-┌─ DeepInfer（区段侧栏）─────────────────┐
-DeepInfer 剖面
-├── 总览（整机剖面）
-├── 请求与调度
-├── 运行时与异步
-├── 模型与注意力
-├── 采样与结构
-├── 测量与效率
-├── 生产恢复
-└── 整机图谱
-mini-DeepInfer 教学引擎
-└── 十四课学习路径
-    ├── 一 跟踪一个请求
-    ├── 二 真实权重与 KV Cache
-    ├── 三 同步批处理
-    ├── 四 Qwen3.5 的两种缓存
-    ├── 五 缓存为什么还不能还
-    ├── 六 NPU 算完 CPU 就能读吗
-    ├── 七 结果回来后，再提交进度
-    ├── 八 BatchEngine 分步执行
-    ├── 九 等待期间准备新文本
-    ├── 十 先准备采样索引
-    ├── 十一 下一轮先发出去
-    ├── 十二 请求结束，下一轮已发出
-    ├── 十三 新请求放进哪一轮
-    └── 十四 发出去了，不等于已提交
-└────────────────────────────────────────┘
-
-┌─ 自动驾驶（区段侧栏）─────────────────┐
-首页
-总体架构
-训练框架
-├── Voyager
-├── DriveVLA-W0
-├── Emu3
-├── Pi-0.5
-├── π0
-├── MTR
-├── UniAD
-└── Cosmos-Framework
+├── LLM 业务处理视图 / GPT 架构 3D 透视 (external) / MiMo-V2.5 模型结构 3D
+├── Qwen3.8 vs DeepSeek V4 架构 3D / Transformer Explainer (GPT-2)
+└── Transformer + Speculative 3D (external) / PD 分离模拟器 (external) / vLLM P/D 分离模拟器 (external)
 └────────────────────────────────────────┘
 ```
 
-### AIInfra 知识库区段
+### DeepInfer
 
-顶部「知识库」对应嵌入的 [AIInfraGuide](https://github.com/caomaolufei/AIInfraGuide) 知识库（108 篇教程 + 181 篇面试题 + 更新日志），侧边栏按「分类 → 章节 → 文章」动态生成（分类头为彩色圆点）；点顶部「前置知识 / CUDA / 分布式 / 推理优化」时，侧边栏聚焦对应分类的章节树：
+```
+┌─ DeepInfer（区段侧栏）─────────────────┐
+DeepInfer 剖面
+├── 总览（整机剖面）/ 请求与调度 / 运行时与异步 / 模型与注意力
+└── 采样与结构 / 测量与效率 / 生产恢复 / 整机图谱
+mini-DeepInfer 教学引擎
+└── 十四课学习路径（①跟踪一个请求 … ⑭发出去了不等于已提交）
+└────────────────────────────────────────┘
+```
+
+### 自动驾驶
+
+```
+┌─ 自动驾驶（区段侧栏）─────────────────┐
+首页 / 总体架构
+训练框架
+├── Voyager / DriveVLA-W0 / Emu3 / Pi-0.5 / π0 / MTR / UniAD / Cosmos-Framework
+└────────────────────────────────────────┘
+```
+
+### AIInfra 知识库
+
+顶部「知识库」显示完整知识树（分类头为彩色圆点，按「分类 → 章节 → 文章」动态生成）；点顶部「前置知识 / CUDA / 推理优化 / 分布式」时聚焦对应分类章节树；「面试宝典」显示 tier → 公司 → 面试题三级结构：
 
 ```
 AI Infra 知识库（/aiinfra）
 ├── 知识库首页            (/aiinfra)
 ├── AI Infra 学习路线
-├── 前置知识 (N)
-│   ├── 第1章：编程语言基础
-│   ├── 第2章：数学基础
-│   └── …（按章节分组，导航自动展开当前章节）
-├── CUDA 算子优化 (N)
-├── 分布式训练 (N)
-├── 推理优化 (N)
-├── 面试宝典             (/aiinfra/interview，按 tier→公司分组)
+├── 前置知识 (20)
+├── CUDA 算子优化 (24)
+├── 分布式训练 (17)
+├── 推理优化 (46)
+├── 面试宝典             (/aiinfra/interview，T0–T5 + 综合 → 公司 → 面试题)
 └── 更新日志             (/aiinfra/blog/update-log)
 ```
 
-文章支持 **KaTeX 公式**、**Mermaid 图（可缩放拖拽）**、代码块**一键复制**、图片懒加载与「参考资料」小节聚合，markdown 里原有的 `/AIInfraGuide/<prefix>/<id>` 站内链接自动改写为本站路由。
+## 页面路由
 
-## 内容覆盖
+### LLM 推理
+
+| 路由 | 页面 |
+|------|------|
+| `/` | 首页 |
+| `/overview` | 总体架构 |
+| `/vllm` | vLLM |
+| `/vllm-arch` | vLLM Arch |
+| `/vllm-quickstart` | vLLM 快速入门 |
+| `/vllm-ascend` | vLLM-Ascend |
+| `/nano-vllm` | nano-vLLM-NPU |
+| `/sglang` | SGLang |
+| `/comparison` | 框架对比 |
+| `/kv-cache` | KV Cache 概览 |
+| `/sglang-kv-cache` | SGLang KV Cache 机制 |
+| `/vllm-kv-cache` | vLLM KV Cache 机制 |
+| `/kv-cache-compare` | SGLang vs vLLM 对比 |
+| `/kv-pool` | KV Pool 概览 |
+| `/mooncake-kvpool` | Mooncake KVPool |
+| `/memcache` | Ascend MemCache |
+| `/pd-separation` | P/D 分离 |
+| `/serving-scheduler` | 服务调度 |
+| `/vllm-scheduler` | vLLM 调度模块 |
+| `/sglang-scheduler` | SGLang 调度模块 |
+| `/router` | AIBrix |
+| `/sglang-gateway` | SGLang Model Gateway |
+| `/vllm-router` | vLLM Router |
+| `/mooncake` | Mooncake 概览 |
+| `/attention-close-reading` | Attention (精读) |
+| `/attention-en` | Attention (论文-EN) |
+| `/infratech` | InfraTech |
+| `/llm-learning` | 推理框架学习资料 |
+| `/nanovllm2deepinfer` | nano-vLLM → DeepInfer |
+
+### DeepInfer
+
+| 路由 | 页面 |
+|------|------|
+| `/deepinfer/index` | 总览（整机剖面） |
+| `/deepinfer/scheduling` | 请求与调度 |
+| `/deepinfer/runtime` | 运行时与异步 |
+| `/deepinfer/model` | 模型与注意力 |
+| `/deepinfer/sampling` | 采样与结构 |
+| `/deepinfer/performance` | 测量与效率 |
+| `/deepinfer/production` | 生产恢复 |
+| `/deepinfer/atlas` | 整机图谱 |
+| `/deepinfer/mini` | mini-DeepInfer 教学引擎（整合页） |
+| `/deepinfer/lesson/1` … `/deepinfer/lesson/14` | mini-DeepInfer 十四课 |
+
+### 自动驾驶
+
+| 路由 | 页面 |
+|------|------|
+| `/auto-drive` | 自动驾驶首页 |
+| `/auto-drive/overview` | 总体架构 |
+| `/auto-drive/voyager` | Voyager |
+| `/auto-drive/drivevla-w0` | DriveVLA-W0 |
+| `/auto-drive/emu3` | Emu3 |
+| `/auto-drive/pi-0-5` | Pi-0.5 |
+| `/auto-drive/pi0` | π0 |
+| `/auto-drive/mtr` | MTR |
+| `/auto-drive/uniad` | UniAD |
+| `/auto-drive/cosmos-framework` | Cosmos-Framework |
+
+### AIInfra 知识库
+
+| 路由 | 页面 |
+|------|------|
+| `/aiinfra` | 知识库首页 |
+| `/aiinfra/guides/*` | 学习路线文章 |
+| `/aiinfra/prerequisites/*` | 前置知识文章 |
+| `/aiinfra/cuda/*` | CUDA 算子优化文章 |
+| `/aiinfra/distributed/*` | 分布式训练文章 |
+| `/aiinfra/inference/*` | 推理优化文章 |
+| `/aiinfra/interview` | 面试宝典索引（tier → 公司分组） |
+| `/aiinfra/interview/:id` | 面试题详情 |
+| `/aiinfra/blog/update-log` | 更新日志 |
+| `/aiinfra/:prefix` | 模块落地页 |
+
+### 可视化 & 其他
+
+| 路由 | 页面 |
+|------|------|
+| `/model-structure-3d` | MiMo-V2.5 模型结构 3D |
+| `/arch-compare-3d` | Qwen3.8 vs DeepSeek V4 架构 3D |
+| `/transformer-explainer` | Transformer Explainer (GPT-2) |
+| `/business-process` | LLM 业务处理视图 |
+| `/login` | 重定向首页（登录墙已移除，旧书签兼容） |
+
+## 内容覆盖明细
 
 ### 推理框架分析
 
 | 页面 | 说明 |
 |------|------|
-| **首页** | 四大框架概览卡片、结构化学习路径 |
+| **首页** | AIInfraGuide 风格 Hero + 全站统计（108 教程 / 181 面试题 / 6 大模块）+ AI Infra 知识库分类卡片 + 推理框架专题卡片 + 结构化学习路径 + 最近更新 |
 | **总体架构** | 通用推理架构图、框架总览对比表、请求生命周期、核心模块对比 |
 | **vLLM** | PagedAttention 原理、多进程架构、5 大核心模块（Engine/Scheduler/BlockManager/Worker/ModelRunner）、类图 |
 | **vLLM Arch** | V1 架构详解、Engine Core 设计 |
@@ -329,82 +423,6 @@ AI Infra 知识库（/aiinfra）
 | 代码级分析 | ✅ 10 节 | ✅ 训练入口/Flow-Matching/ZeRO-3 | ✅ 入口/VQ/next-token | ✅ 18 处 GitHub 链接 | ✅ 11 节 | ✅ 12 节 |
 | GitHub 源码链接 | ✅ 8+ | ✅ 13+ | ✅ 12+ | ✅ 18 | ✅ 13+ | ✅ 14+ |
 
-## 页面路由
-
-### LLM 推理
-
-| 路由 | 页面 |
-|------|------|
-| `/` | 首页 |
-| `/overview` | 总体架构 |
-| `/vllm` | vLLM |
-| `/vllm-arch` | vLLM Arch |
-| `/vllm-quickstart` | vLLM 快速入门 |
-| `/vllm-ascend` | vLLM-Ascend |
-| `/nano-vllm` | nano-vLLM-NPU |
-| `/sglang` | SGLang |
-| `/comparison` | 框架对比 |
-| `/kv-cache` | KV Cache 概览 |
-| `/sglang-kv-cache` | SGLang KV Cache 机制 |
-| `/vllm-kv-cache` | vLLM KV Cache 机制 |
-| `/kv-cache-compare` | SGLang vs vLLM 对比 |
-| `/kv-pool` | KV Pool 概览 |
-| `/mooncake-kvpool` | Mooncake KVPool |
-| `/memcache` | Ascend MemCache |
-| `/pd-separation` | P/D 分离 |
-| `/serving-scheduler` | 服务调度 |
-| `/vllm-scheduler` | vLLM 调度模块 |
-| `/sglang-scheduler` | SGLang 调度模块 |
-| `/router` | AIBrix |
-| `/sglang-gateway` | SGLang Model Gateway |
-| `/vllm-router` | vLLM Router |
-| `/mooncake` | Mooncake 概览 |
-| `/attention-close-reading` | Attention (精读) |
-| `/attention-en` | Attention (论文-EN) |
-| `/infratech` | InfraTech |
-| `/llm-learning` | 推理框架学习资料 |
-| `/nanovllm2deepinfer` | nano-vLLM → DeepInfer |
-
-### DeepInfer
-
-| 路由 | 页面 |
-|------|------|
-| `/deepinfer/index` | 总览（整机剖面） |
-| `/deepinfer/scheduling` | 请求与调度 |
-| `/deepinfer/runtime` | 运行时与异步 |
-| `/deepinfer/model` | 模型与注意力 |
-| `/deepinfer/sampling` | 采样与结构 |
-| `/deepinfer/performance` | 测量与效率 |
-| `/deepinfer/production` | 生产恢复 |
-| `/deepinfer/atlas` | 整机图谱 |
-| `/deepinfer/mini` | mini-DeepInfer 教学引擎（整合页） |
-| `/deepinfer/lesson/1` … `/deepinfer/lesson/14` | mini-DeepInfer 十四课（第 1–14 课） |
-
-### 自动驾驶
-
-| 路由 | 页面 |
-|------|------|
-| `/auto-drive` | 自动驾驶首页 |
-| `/auto-drive/overview` | 总体架构 |
-| `/auto-drive/voyager` | Voyager |
-| `/auto-drive/drivevla-w0` | DriveVLA-W0 |
-| `/auto-drive/emu3` | Emu3 |
-| `/auto-drive/pi-0-5` | Pi-0.5 |
-| `/auto-drive/pi0` | π0 |
-| `/auto-drive/mtr` | MTR |
-| `/auto-drive/uniad` | UniAD |
-| `/auto-drive/cosmos-framework` | Cosmos-Framework |
-
-### 可视化 & 其他
-
-| 路由 | 页面 |
-|------|------|
-| `/model-structure-3d` | MiMo-V2.5 模型结构 3D |
-| `/arch-compare-3d` | Qwen3.8 vs DeepSeek V4 架构 3D |
-| `/transformer-explainer` | Transformer Explainer (GPT-2) |
-| `/business-process` | LLM 业务处理视图 |
-| `/login` | 重定向首页（登录墙已移除，旧书签兼容） |
-
 ## 包含的图表类型
 
 ### 架构图 (Flowchart)
@@ -471,13 +489,13 @@ AI Infra 知识库（/aiinfra）
 
 - **前端框架**: React 19 + TypeScript
 - **构建工具**: Vite 8
-- **样式方案**: Tailwind CSS 4
+- **样式方案**: Tailwind CSS 4 + VitePress 设计令牌（CSS 变量，`.dark` 深色模式）
+- **路由**: React Router 7（内容页 `React.lazy` 路由级代码分割）
+- **Markdown 渲染**: marked 16 + KaTeX + DOMPurify（AIInfra 文章管线，自定义 renderer）
 - **图表渲染**: Mermaid.js（支持缩放/拖拽）
-- **路由**: React Router 7
 - **页面导出**: html2canvas-pro + jsPDF（PDF）+ turndown（HTML/Markdown）
-- **Markdown 渲染**: marked 16 + KaTeX + DOMPurify（AIInfra 文章管线）
-- **主题**: VitePress 设计令牌（CSS 变量）+ `.dark` 深色模式（localStorage + 系统偏好）
-- **内容来源**: 路由级代码分割 + iframe 嵌入 `public/` 下静态站（DeepInfer 剖面 / 3D 可视化）
+- **主题**: `localStorage` + `prefers-color-scheme` + 首帧防闪烁脚本
+- **内容来源**: 嵌入式 AIInfraGuide markdown + 自研 TSX 页面 + iframe 嵌入 `public/` 静态站（DeepInfer 剖面 / 3D 可视化）
 
 ## 构建部署
 
@@ -489,7 +507,15 @@ npm run build
 npm run preview
 ```
 
-构建产物输出到 `dist/` 目录，可直接部署到任意静态文件服务器（Nginx / CDN 等）。`public/` 下静态资源（`inferflux/`、`deepinfer-explained/`）会一并拷入构建产物。
+构建产物输出到 `dist/` 目录，可直接部署到任意静态文件服务器（Nginx / CDN 等）。`public/` 下静态资源（`inferflux/`、`deepinfer-explained/`、`images/`）会一并拷入构建产物。
+
+## 测试与脚本
+
+`scripts/` 下为开发期 Playwright smoke / e2e / 截图脚本（非构建依赖）：
+
+- `aiinfra-e2e.cjs` / `e2e-extra.cjs` — AIInfra 知识库端到端冒烟
+- `smoke-*.cjs` — 各专题页（Mooncake / 服务调度 / SGLang Gateway / vLLM Router / 训练框架 / 3D 页面等）冒烟
+- `render-*.mjs` / `shot-*.cjs` / `probe-*.cjs` — 无头截图与调试
 
 ## 外部资源
 
@@ -560,3 +586,11 @@ npm run preview
 | HuggingFace Transformers | https://github.com/huggingface/transformers |
 | vLLM 技术博客 | https://blog.vllm.ai/2023/06/20/vllm.html |
 | 昇腾社区 | https://www.hiascend.com |
+
+## 第三方内容与致谢
+
+- **AIInfraGuide**（[caomaolufei/AIInfraGuide](https://github.com/caomaolufei/AIInfraGuide)）— 知识库内容与设计风格来源，markdown 经本站渲染管线呈现，站内链接/图片自动改写。
+- **DeepInfer 剖面** — 社区中文源码导读站（固定 commit `5537415`），iframe 嵌入。
+- **mini-DeepInfer**（[AkiYangDev/mini-deepinfer](https://github.com/AkiYangDev/mini-deepinfer)）— Ascend 910C 实机验证的教学推理引擎。
+- **nano-vLLM**（[GeeeekExplorer/nano-vllm](https://github.com/GeeeekExplorer/nano-vllm)）— nano-vLLM → DeepInfer 改写路线的起点。
+- 各专题页面中标注的 SrcLink 均指向对应上游仓库真实源码，点击可跳转 GitHub。
