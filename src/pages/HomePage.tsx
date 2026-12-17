@@ -1,13 +1,19 @@
 import { Link } from 'react-router-dom';
+import { allGuides, allInterviews, allPosts, categoryCounts } from '../aiinfra/content';
+import { GUIDE_CATEGORIES, guideUrl } from '../aiinfra/metadata';
+import type { CategorySlug } from '../aiinfra/types';
+import { AIInfraCategoryCard } from '../components/AIInfraCategoryCard';
 
+/** 全站统计：基于 AIInfra 知识库真实内容 */
 const stats = [
-  { value: '4', label: '主流框架' },
-  { value: '200+', label: '模型架构' },
-  { value: '40万+', label: 'GPU 部署规模' },
-  { value: '5x', label: '前缀缓存加速比' },
+  { value: String(allGuides.length), label: '篇教程' },
+  { value: String(allInterviews.length), label: '篇面试题' },
+  { value: '6', label: '大模块' },
+  { value: '持续', label: '更新中' },
 ];
 
-const knowledgeCards = [
+/** 现有推理框架专题卡片（vLLM / SGLang / DeepInfer / 自动驾驶 等，链接到既有页面） */
+const frameworkCards = [
   {
     to: '/vllm',
     title: 'vLLM',
@@ -51,43 +57,73 @@ const knowledgeCards = [
     color: '#0891b2',
   },
   {
+    to: '/deepinfer/index',
+    title: 'DeepInfer 剖面',
+    desc: 'DeepInfer 中文源码导读：请求与调度、运行时异步、模型注意力、采样、性能、生产恢复 8 大专题',
+    count: '8 篇',
+    color: '#7c3aed',
+  },
+  {
+    to: '/auto-drive/overview',
+    title: '自动驾驶专题',
+    desc: '自动驾驶感知、决策与端到端架构的系统性技术文档',
+    count: '专题',
+    color: '#0d9488',
+  },
+  {
     to: '/llm-learning',
     title: '推理框架学习资料',
     desc: 'GitHub 权威仓库 + 必读论文，分门别类整理 vLLM/SGLang/DeepSeek 等框架学习资源',
     count: '40+ 资源',
     color: '#16a34a',
   },
-  {
-    to: '/nanovllm2deepinfer',
-    title: 'nano-vLLM → DeepInfer',
-    desc: '34 节增量 PR 学习路线：从手写最小推理引擎逐步构建 DeepSeek 官方推理框架',
-    count: '34 节',
-    color: '#0d9488',
-  },
-  {
-    to: '/deepinfer/index',
-    title: 'DeepInfer 剖面',
-    desc: 'DeepInfer 中文源码导读：整机剖面、请求与调度、运行时异步、模型注意力、采样、性能、生产恢复、整机图谱 8 大专题',
-    count: '8 篇',
-    color: '#7c3aed',
-  },
 ];
 
+/** 最近更新日志 */
+const latestPosts = [...allPosts].slice(0, 3);
+
+function formatDate(date?: string): string {
+  return date ? date.slice(0, 10) : '';
+}
+
 export function HomePage() {
+  const lp = categoryCounts.find((c) => c.slug === 'learning-path');
+
   return (
     <div className="prose max-w-none">
-      {/* Hero — AIInfraGuide style */}
-      <div className="hero">
-        <h1 style={{ color: 'var(--vp-c-text-1)', fontSize: '2.25rem' }}>LLM 推理框架学习指南</h1>
-        <p style={{ fontSize: '1.05rem', marginBottom: 8 }}>从零开始深入理解主流 LLM 推理框架的架构设计与实现原理</p>
-        <p style={{ fontSize: '0.9rem', color: 'var(--vp-c-text-3)' }}>
-          涵盖 vLLM、vLLM-Ascend、nano-vLLM-NPU 和 SGLang 四大框架，从 Attention 基础到 P/D 分离架构
+      {/* Hero — AIInfraGuide 风格 */}
+      <div className="aiinfra-hero">
+        <div className="aiinfra-badge">
+          <span className="aiinfra-badge-dot" />
+          开源 AI Infra 学习指南
+        </div>
+        <h1 className="aiinfra-hero-title">
+          <span className="aiinfra-hero-title-strong">AI Infra</span>{' '}
+          <span className="aiinfra-hero-title-grad">知识库</span>
+        </h1>
+        <p className="aiinfra-hero-sub">从零开始深入理解 AI Infra 的全栈核心技术（持续更新中）</p>
+        <p className="aiinfra-hero-sub2">
+          从底层的 CUDA 编程到模型的分布式训练和推理优化，构建完整的 AI Infra 知识体系
         </p>
-        <div className="page-header-actions" style={{ marginTop: 24 }}>
-          <Link to="/overview" className="tag tag-accent no-underline" style={{ padding: '10px 24px', fontSize: '0.95rem', borderRadius: 'var(--radius)' }}>
-            开始学习
-          </Link>
-          <a href="https://github.com" target="_blank" rel="noreferrer" className="tag tag-outline no-underline" style={{ padding: '10px 24px', fontSize: '0.95rem', borderRadius: 'var(--radius)' }}>
+        <div className="aiinfra-cta">
+          {lp?.firstGuide ? (
+            <Link
+              to={guideUrl('learning-path', lp.firstGuide.id)}
+              className="aiinfra-cta aiinfra-cta-primary"
+            >
+              开始学习 →
+            </Link>
+          ) : (
+            <Link to="/aiinfra" className="aiinfra-cta aiinfra-cta-primary">
+              进入知识库 →
+            </Link>
+          )}
+          <a
+            href="https://github.com/caomaolufei/AIInfraGuide"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="aiinfra-cta aiinfra-cta-ghost"
+          >
             GitHub
           </a>
         </div>
@@ -103,20 +139,37 @@ export function HomePage() {
         ))}
       </div>
 
-      {/* Knowledge base */}
-      <h2>📚 知识库</h2>
+      {/* AIInfra 知识库分类 */}
+      <h2>📚 AI Infra 知识库</h2>
       <p style={{ color: 'var(--vp-c-text-3)', margin: '0 0 20px', fontSize: '0.9rem' }}>
-        系统化的 LLM 推理框架全栈核心知识
+        系统化的 AI Infra 全栈核心技术学习文档
       </p>
-      <div className="grid grid-cols-2 gap-3">
-        {knowledgeCards.map(({ to, title, desc, count, color }) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {Object.entries(GUIDE_CATEGORIES).map(([slug]) => {
+          const cat = categoryCounts.find((c) => c.slug === slug);
+          return (
+            <AIInfraCategoryCard
+              key={slug}
+              slug={slug as CategorySlug}
+              count={cat?.count ?? 0}
+              firstGuideId={cat?.firstGuide?.id}
+            />
+          );
+        })}
+      </div>
+
+      {/* 推理框架专题 */}
+      <h2 style={{ marginTop: 56 }}>⚡ 推理框架专题</h2>
+      <p style={{ color: 'var(--vp-c-text-3)', margin: '0 0 20px', fontSize: '0.9rem' }}>
+        vLLM / SGLang / DeepInfer / 自动驾驶等既有专题
+      </p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {frameworkCards.map(({ to, title, desc, count, color }) => (
           <Link key={to} to={to} className="no-underline" style={{ color: 'inherit' }}>
-            <div className="glass-card h-full" style={{ padding: '24px 28px' }}>
+            <div className="glass-card h-full" style={{ padding: '22px 22px' }}>
               <div className="flex items-center gap-3 mb-3">
-                <div style={{
-                  width: 8, height: 8, borderRadius: '50%', background: color,
-                }} />
-                <span className="font-semibold" style={{ fontSize: '1.05rem', color: 'var(--vp-c-text-1)' }}>{title}</span>
+                <div style={{ width: 8, height: 8, borderRadius: '50%', background: color }} />
+                <span className="font-semibold" style={{ fontSize: '1rem', color: 'var(--vp-c-text-1)' }}>{title}</span>
               </div>
               <p style={{ fontSize: '0.88rem', color: 'var(--vp-c-text-2)', lineHeight: 1.65, margin: '0 0 16px' }}>
                 {desc}
@@ -130,8 +183,8 @@ export function HomePage() {
         ))}
       </div>
 
-      {/* Learning path */}
-      <h2>🗺️ 学习路径</h2>
+      {/* 学习路径 */}
+      <h2 style={{ marginTop: 56 }}>🗺️ 学习路径</h2>
       <p style={{ color: 'var(--vp-c-text-3)', margin: '0 0 20px', fontSize: '0.9rem' }}>
         从入门到精通的推荐学习顺序
       </p>
@@ -151,22 +204,49 @@ export function HomePage() {
         </div>
       </div>
 
-      {/* External resources */}
-      <h2>🔗 外部资源</h2>
+      {/* 更新日志 */}
+      {latestPosts.length > 0 && (
+        <>
+          <h2 style={{ marginTop: 56 }}>📝 更新日志</h2>
+          <div className="feature-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+            {latestPosts.map((post) => (
+              <Link
+                key={post.id}
+                to={`/aiinfra/blog/${post.id}`}
+                className="glass-card no-underline flex flex-col gap-2"
+                style={{ color: 'inherit', padding: '20px 24px' }}
+              >
+                <time style={{ fontSize: '0.78rem', color: 'var(--vp-c-text-3)' }}>
+                  {formatDate(post.meta.pubDate)}
+                </time>
+                <span className="font-semibold" style={{ color: 'var(--vp-c-text-1)', fontSize: '0.95rem' }}>
+                  {post.meta.title}
+                </span>
+                <span style={{ fontSize: '0.85rem', color: 'var(--vp-c-text-2)' }}>
+                  {post.meta.description}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </>
+      )}
+
+      {/* 外部资源 */}
+      <h2 style={{ marginTop: 56 }}>🔗 外部资源</h2>
       <p style={{ color: 'var(--vp-c-text-3)', margin: '0 0 20px', fontSize: '0.9rem' }}>
         论文、文档与参考实现
       </p>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <ResourceLink href="https://github.com/vllm-project/vllm" label="vLLM GitHub" />
         <ResourceLink href="https://docs.vllm.ai" label="vLLM 官方文档" />
-        <ResourceLink href="https://github.com/vllm-project/vllm-ascend" label="vLLM-Ascend GitHub" />
-        <ResourceLink href="https://github.com/xtms/nano-vllm-npu" label="nano-vLLM-NPU" />
         <ResourceLink href="https://github.com/sgl-project/sglang" label="SGLang GitHub" />
         <ResourceLink href="https://docs.sglang.io" label="SGLang 官方文档" />
+        <ResourceLink href="https://github.com/vllm-project/vllm-ascend" label="vLLM-Ascend GitHub" />
         <ResourceLink href="https://arxiv.org/abs/2309.06180" label="PagedAttention 论文" />
         <ResourceLink href="https://arxiv.org/abs/1706.03762" label="Transformer 论文" />
         <ResourceLink href="https://jalammar.github.io/illustrated-transformer/" label="Illustrated Transformer" />
         <ResourceLink href="https://github.com/karpathy/nanoGPT" label="nanoGPT" />
+        <ResourceLink href="https://github.com/caomaolufei/AIInfraGuide" label="AIInfraGuide 知识库" />
       </div>
     </div>
   );

@@ -10,8 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "dompurify": "^3.4.14",
     "file-saver": "^2.0.5",
-    "html2pdf.js": "^0.14.0",
+    "html2canvas-pro": "^2.6.6",
+    "jspdf": "^4.2.1",
+    "katex": "^0.16.47",
+    "marked": "^16.4.2",
     "mermaid": "^11.17.2",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

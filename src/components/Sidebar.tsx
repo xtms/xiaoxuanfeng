@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import type { ReactNode } from 'react';
-import type { SidebarItem, SidebarTab } from './sidebarData';
+import type { SidebarItem } from './sidebarData';
 
 /** 高亮命中关键字片段（区分大小写不敏感）。 */
 function highlightText(text: string, query?: string): ReactNode {
@@ -17,9 +17,10 @@ function highlightText(text: string, query?: string): ReactNode {
   );
 }
 
-function ItemIcon({ icon }: { icon?: string }) {
-  if (!icon) return null;
-  return <span className="sidebar-icon">{icon}</span>;
+function ItemIcon({ icon, color }: { icon?: string; color?: string }) {
+  if (color) return <span className="sidebar-dot" style={{ background: color }} />;
+  if (icon) return <span className="sidebar-icon">{icon}</span>;
+  return null;
 }
 
 function SidebarItemRenderer({ item, collapsed, toggleGroup, searchQuery, activeGroups }: {
@@ -43,7 +44,7 @@ function SidebarItemRenderer({ item, collapsed, toggleGroup, searchQuery, active
               onClick={(e) => e.stopPropagation()}
               className={({ isActive }) => `sidebar-group-label ${isActive ? 'active' : ''}`}
             >
-              <ItemIcon icon={item.icon} />
+              <ItemIcon icon={item.icon} color={item.color} />
               {highlightText(item.label, searchQuery)}
             </NavLink>
           </div>
@@ -53,7 +54,7 @@ function SidebarItemRenderer({ item, collapsed, toggleGroup, searchQuery, active
             className={`sidebar-group ${isActiveParent ? 'active-parent' : ''}`}
           >
             <span className={`sidebar-chevron ${collapsed[item.label] ? 'collapsed' : ''}`}>▾</span>
-            <ItemIcon icon={item.icon} />
+            <ItemIcon icon={item.icon} color={item.color} />
             {highlightText(item.label, searchQuery)}
           </button>
         )}
@@ -124,37 +125,11 @@ export function Sidebar({ items, collapsed, toggleGroup, searchQuery, activeGrou
           <NavLink key={item.to} to={item.to!} end={item.end} className={({ isActive }) =>
             `sidebar-link ${isActive ? 'active' : ''}`
           }>
-            <ItemIcon icon={item.icon} />
+            <ItemIcon icon={item.icon} color={item.color} />
             {highlightText(item.label, searchQuery)}
           </NavLink>
         )
       )}
     </>
-  );
-}
-
-/** 顶部模块 Tab：等宽 + 间距 + 独立圆角 + hover 反馈，活跃项品牌色底。 */
-export function SidebarTabButtons({ tab, onChange }: {
-  tab: SidebarTab;
-  onChange: (t: SidebarTab) => void;
-}) {
-  const tabs: { key: SidebarTab; label: string }[] = [
-    { key: 'llm', label: 'LLM 推理' },
-    { key: 'deepinfer', label: 'DeepInfer' },
-    { key: 'auto', label: '自动驾驶' },
-  ];
-  return (
-    <div className="sidebar-tabs">
-      {tabs.map(({ key, label }) => (
-        <button
-          key={key}
-          onClick={() => onChange(key)}
-          className={`sidebar-tab ${tab === key ? 'active' : ''}`}
-          aria-pressed={tab === key}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
   );
 }

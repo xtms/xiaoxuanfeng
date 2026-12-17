@@ -3,30 +3,32 @@
 export interface SidebarItem {
   to?: string;
   label: string;
-  /** 顶级项/分组标题图标（emoji），子链接不设，靠图标区分层级 */
+  /** 分组标题图标（emoji），仅用于非 AIInfraGuide 风格的场景 */
   icon?: string;
+  /** 分组标题前的彩色圆点（AIInfraGuide 分类头样式：彩色圆点 + 文本） */
+  color?: string;
   end?: boolean;
   external?: boolean;
   children?: SidebarItem[];
 }
 
 export const llmSidebar: SidebarItem[] = [
-  { to: '/', label: '首页', icon: '🏠', end: true },
-  { to: '/overview', label: '总体架构', icon: '🧩' },
+  { to: '/', label: '首页', end: true },
+  { to: '/overview', label: '总体架构' },
   {
-    label: 'vLLM', icon: '⚡',
+    label: 'vLLM',
     children: [
       { to: '/vllm', label: 'vLLM' },
       { to: '/vllm-arch', label: 'vLLM Arch' },
       { to: '/vllm-quickstart', label: 'vLLM 快速入门' },
     ],
   },
-  { to: '/vllm-ascend', label: 'vLLM-Ascend', icon: '🧠' },
-  { to: '/nano-vllm', label: 'nano-vLLM-NPU', icon: '🔬' },
-  { to: '/sglang', label: 'SGLang', icon: '🌀' },
-  { to: '/comparison', label: '框架对比', icon: '⚖️' },
+  { to: '/vllm-ascend', label: 'vLLM-Ascend' },
+  { to: '/nano-vllm', label: 'nano-vLLM-NPU' },
+  { to: '/sglang', label: 'SGLang' },
+  { to: '/comparison', label: '框架对比' },
   {
-    label: 'KV Cache', icon: '🗃️',
+    label: 'KV Cache',
     children: [
       { to: '/kv-cache', label: '概览' },
       { to: '/sglang-kv-cache', label: 'SGLang KV Cache 机制' },
@@ -35,7 +37,7 @@ export const llmSidebar: SidebarItem[] = [
     ],
   },
   {
-    label: 'KV Pool', icon: '📦',
+    label: 'KV Pool',
     children: [
       { to: '/kv-pool', label: '概览' },
       { to: '/mooncake-kvpool', label: 'Mooncake KVPool' },
@@ -43,9 +45,9 @@ export const llmSidebar: SidebarItem[] = [
       // 说明：/mooncake-kvpool 仅在此保留一处，避免与 Mooncake 重复出现同一个页面。
     ],
   },
-  { to: '/pd-separation', label: 'P/D 分离', icon: '🔀' },
+  { to: '/pd-separation', label: 'P/D 分离' },
   {
-    label: '服务调度', icon: '📡',
+    label: '服务调度',
     children: [
       { to: '/serving-scheduler', label: '概览' },
       { to: '/vllm-scheduler', label: 'vLLM 调度' },
@@ -53,7 +55,7 @@ export const llmSidebar: SidebarItem[] = [
     ],
   },
   {
-    label: '调度器', icon: '🎯',
+    label: '调度器',
     children: [
       { to: '/router', label: 'AIBrix' },
       { to: '/sglang-gateway', label: 'SGLang Model Gateway' },
@@ -61,14 +63,14 @@ export const llmSidebar: SidebarItem[] = [
     ],
   },
   // 扁平化后：KV Cache / KV Pool / 服务调度 / 调度器等直接作为顶级分组，去掉“框架专题”中间层。
-  { to: '/mooncake', label: 'Mooncake', icon: '🌕' },
-  { to: '/attention-close-reading', label: 'Attention (精读)', icon: '💡' },
-  { to: '/attention-en', label: 'Attention (论文-EN)', icon: '📄' },
-  { to: '/infratech', label: 'InfraTech', icon: '🛠️' },
-  { to: '/llm-learning', label: '推理框架学习资料', icon: '📚' },
-  { to: '/nanovllm2deepinfer', label: 'nano-vLLM → DeepInfer', icon: '🔁' },
+  { to: '/mooncake', label: 'Mooncake' },
+  { to: '/attention-close-reading', label: 'Attention (精读)' },
+  { to: '/attention-en', label: 'Attention (论文-EN)' },
+  { to: '/infratech', label: 'InfraTech' },
+  { to: '/llm-learning', label: '推理框架学习资料' },
+  { to: '/nanovllm2deepinfer', label: 'nano-vLLM → DeepInfer' },
   {
-    label: '模型可视化', icon: '🧭',
+    label: '模型可视化',
     children: [
       { to: '/business-process', label: 'LLM 业务处理视图' },
       { to: '/inferflux/gpt-3d.html', label: 'GPT 架构 3D 透视', external: true },
@@ -84,7 +86,7 @@ export const llmSidebar: SidebarItem[] = [
 
 export const deepinferSidebar: SidebarItem[] = [
   {
-    label: 'DeepInfer 剖面', icon: '🔍',
+    label: 'DeepInfer 剖面',
     children: [
       { to: '/deepinfer/index', label: '总览（整机剖面）' },
       { to: '/deepinfer/scheduling', label: '请求与调度' },
@@ -97,7 +99,7 @@ export const deepinferSidebar: SidebarItem[] = [
     ],
   },
   {
-    label: 'mini-DeepInfer 教学引擎', icon: '🎓',
+    label: 'mini-DeepInfer 教学引擎',
     to: '/deepinfer/mini',
     children: [
       {
@@ -124,10 +126,10 @@ export const deepinferSidebar: SidebarItem[] = [
 ];
 
 export const autoDriveSidebar: SidebarItem[] = [
-  { to: '/auto-drive', label: '首页', icon: '🏠', end: true },
-  { to: '/auto-drive/overview', label: '总体架构', icon: '🧩' },
+  { to: '/auto-drive', label: '首页', end: true },
+  { to: '/auto-drive/overview', label: '总体架构' },
   {
-    label: '训练框架', icon: '🏗️',
+    label: '训练框架',
     children: [
       { to: '/auto-drive/voyager', label: 'Voyager' },
       { to: '/auto-drive/drivevla-w0', label: 'DriveVLA-W0' },
@@ -141,19 +143,32 @@ export const autoDriveSidebar: SidebarItem[] = [
   },
 ];
 
-export type SidebarTab = 'llm' | 'deepinfer' | 'auto';
+export type SidebarTab = 'llm' | 'deepinfer' | 'auto' | 'aiinfra';
 
 /** 根据当前路径推断应显示的侧边栏 Tab。 */
 export function getTabForPath(pathname: string): SidebarTab {
   if (pathname.startsWith('/deepinfer')) return 'deepinfer';
   if (pathname.startsWith('/auto-drive')) return 'auto';
+  if (pathname.startsWith('/aiinfra')) return 'aiinfra';
   return 'llm';
 }
 
+/** 安全解码：React Router 的 location.pathname 是百分号编码的，而侧边栏 to 是原文，
+ *   NavLink 内部会解码比较，自定义匹配需同样解码后才能命中含中文/空格的 AIInfra 路径。 */
+function safeDecode(s: string): string {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+}
+
 function linkMatchesPath(to: string, pathname: string, end?: boolean): boolean {
-  if (end) return pathname === to;
+  const link = safeDecode(to);
+  const path = safeDecode(pathname);
+  if (end) return path === link;
   // 按路径段边界匹配，避免 /vllm 误匹配 /vllm-ascend
-  return pathname === to || pathname.startsWith(to.endsWith('/') ? to : `${to}/`);
+  return path === link || path.startsWith(link.endsWith('/') ? link : `${link}/`);
 }
 
 /** 递归找出包含当前激活链接的分组（祖先）label，用于导航后自动展开对应分组。 */

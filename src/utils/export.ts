@@ -1,5 +1,6 @@
 import TurndownService from 'turndown';
-import html2pdf from 'html2pdf.js';
+import html2canvas from 'html2canvas-pro';
+import { jsPDF } from 'jspdf';
 import { saveAs } from 'file-saver';
 
 /**
@@ -151,45 +152,73 @@ export function exportDocx() {
 
 // ============================================================
 // PDF 导出
+// html2pdf.js 的 toContext2d 老管线与 html2canvas 1.4.1 / jsPDF 4.x 组合会产出空白 PDF；
+// 改用 html2canvas-pro（支持 color-mix/oklch 等现代颜色）+ jsPDF 逐页 addImage 切片。
 // ============================================================
+
+// A4 纸张与边距（mm）
+const PAGE_W_MM = 210;
+const PAGE_H_MM = 297;
+const MARGIN_MM = 10;
+const CONTENT_W_MM = PAGE_W_MM - MARGIN_MM * 2; // 190
+const CONTENT_H_MM = PAGE_H_MM - MARGIN_MM * 2; // 277
+
 export async function exportPdf() {
   const content = prepareContent();
   if (!content) return;
 
   const title = getPageTitle();
 
-  // 创建一个临时容器用于 PDF 渲染
+  // 创建一个临时容器用于 PDF 渲染（浅色背景、不可见）
   const container = document.createElement('div');
-  container.style.cssText = 'padding: 20px; font-family: "Microsoft YaHei", "SimSun", sans-serif; color: #333; line-height: 1.8;';
+  container.style.cssText = 'padding: 20px; font-family: "Microsoft YaHei", "SimSun", sans-serif; color: #333; line-height: 1.8; position: absolute; left: -9999px; top: 0; width: 800px; background: #fff;';
   container.innerHTML = `<h1 style="font-size:22pt;margin-bottom:16pt;color:#1a1a1a;">${title}</h1>${content.innerHTML}`;
-
-  // 将容器添加到 body（不可见）
-  container.style.position = 'absolute';
-  container.style.left = '-9999px';
-  container.style.top = '0';
-  container.style.width = '800px';
-  container.style.background = '#fff';
   document.body.appendChild(container);
 
-  try {
-    const opt = {
-      margin: [10, 10, 10, 10] as [number, number, number, number],
-      filename: getFileName('pdf'),
-      image: { type: 'jpeg' as const, quality: 0.95 },
-      html2canvas: {
-        scale: 2,
-        useCORS: true,
-        logging: false,
-      },
-      jsPDF: {
-        unit: 'mm',
-        format: 'a4',
-        orientation: 'portrait' as const,
-      },
-    };
+  // 深色模式下克隆内容会继承浅色文字（--vp-c-text-*），白底上不可见；
+  // 渲染期间临时移除 .dark，让 html2canvas 按浅色取值，随后恢复。
+  const root = document.documentElement;
+  const wasDark = root.classList.contains('dark');
+  if (wasDark) root.classList.remove('dark');
 
-    await html2pdf().set(opt).from(container).save();
+  try {
+    const canvas = await html2canvas(container, {
+      scale: 2,
+      useCORS: true,
+      logging: false,
+      backgroundColor: '#ffffff',
+      imageTimeout: 30000,
+    });
+
+    // 按 A4 内容区比例将画布切成多页，逐页作为 JPEG 图片写入 PDF
+    const canvasW = canvas.width;
+    const canvasH = canvas.height;
+    const pxPerMm = canvasW / CONTENT_W_MM;
+    const pagePxHeight = CONTENT_H_MM * pxPerMm; // 每页可容纳的源像素高度
+    const nPages = Math.max(1, Math.ceil(canvasH / pagePxHeight));
+
+    const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+    for (let i = 0; i < nPages; i++) {
+      if (i > 0) pdf.addPage();
+      const srcY = i * pagePxHeight;
+      const srcH = Math.min(pagePxHeight, canvasH - srcY);
+      if (srcH <= 0) break;
+
+      const pageCanvas = document.createElement('canvas');
+      pageCanvas.width = canvasW;
+      pageCanvas.height = Math.round(srcH);
+      const ctx = pageCanvas.getContext('2d')!;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvasW, pageCanvas.height);
+      ctx.drawImage(canvas, 0, srcY, canvasW, srcH, 0, 0, canvasW, srcH);
+
+      const img = pageCanvas.toDataURL('image/jpeg', 0.95);
+      pdf.addImage(img, 'JPEG', MARGIN_MM, MARGIN_MM, CONTENT_W_MM, srcH / pxPerMm);
+    }
+
+    pdf.save(getFileName('pdf'));
   } finally {
+    if (wasDark) root.classList.add('dark');
     document.body.removeChild(container);
   }
 }

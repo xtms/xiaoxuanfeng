@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-访问首页后按侧边栏 Tab 在「LLM 推理」「DeepInfer」「自动驾驶」三大板块间切换（无需登录）。
+顶部导航作为主导航（知识库 / 前置知识 / CUDA / 推理优化 / 分布式 / 面试宝典 / LLM推理 / DeepInfer / 自动驾驶），随所在区段自动高亮；左侧侧边栏**跟随顶部菜单联动**，显示当前区段的子目录（AIInfra 分类章节树 / 三个模块各自目录）。全站支持**浅色/深色主题**切换（顶部导航 🌙/☀️ 按钮，记忆选择并跟随系统偏好）。
 
 ## 项目结构
 
@@ -24,10 +24,10 @@ xiaoxuanfeng/
 ├── src/
 │   ├── main.tsx                   # 应用入口
 │   ├── App.tsx                    # 路由配置（60+ 条，无登录守卫，/login 重定向首页）
-│   ├── index.css                  # 全局样式（浅色主题）
+│   ├── index.css                  # 全局样式（VitePress 设计令牌，支持深色主题）
 │   ├── components/
-│   │   ├── Layout.tsx             # 侧边栏（LLM/DeepInfer/自动驾驶 三 Tab）+ 右侧目录
-│   │   ├── Sidebar.tsx            # 侧边栏渲染 + Tab 切换按钮 + 搜索过滤
+│   │   ├── Layout.tsx             # 顶部导航 + 跟随顶部菜单联动的侧边栏 + 右侧目录
+│   │   ├── Sidebar.tsx            # 侧边栏渲染（分组/子项/搜索过滤/激活态）
 │   │   ├── sidebarData.ts         # 侧边栏菜单数据（纯数据模块）+ 路径/搜索工具
 │   │   ├── MermaidDiagram.tsx     # Mermaid 图表渲染（支持缩放/拖拽）
 │   │   ├── CodeBlock.tsx          # 代码块 / Callout / 外部链接 / 资源表格
@@ -35,9 +35,19 @@ xiaoxuanfeng/
 │   │   ├── ExportButton.tsx       # 页面导出（PDF/HTML/Markdown）
 │   │   ├── BackToTop.tsx          # 回到顶部
 │   │   ├── PageHeader.tsx         # 页面头部（标题 / 日期 / 阅读时长 / 标签）
+│   │   ├── TopNav.tsx             # 顶部导航（模块链接 + 全站搜索 + 主题切换 + GitHub）
+│   │   ├── ThemeToggle.tsx        # 明暗主题切换（localStorage + 系统偏好）
+│   │   ├── MarkdownView.tsx       # AIInfra 文章渲染（KaTeX/Mermaid/复制按钮/参考资料聚合）
 │   │   └── LoadingSpinner.tsx     # 加载指示器
+│   ├── aiinfra/                   # AIInfra 知识库内容层与渲染管线
+│   │   ├── content/               # 复制的 markdown（guides/interview/posts，108+181+1）
+│   │   ├── markdown.ts            # marked + KaTeX + DOMPurify 渲染管线，链接/图片改写
+│   │   ├── content.ts             # import.meta.glob 加载与索引
+│   │   ├── metadata.ts            # 分类/模块/面试 tier 元数据与 URL 映射
+│   │   ├── sidebar.ts             # 动态生成 AIInfra 侧边栏（分类→章节→文章）
+│   │   └── types.ts / frontmatter.ts / grouping.ts
 │   └── pages/
-│       ├── HomePage.tsx           # 首页 — 框架卡片 + 学习路径
+│       ├── HomePage.tsx           # 首页 — AIInfraGuide 风格 Hero + 分类卡片 + 学习路径
 │       ├── OverviewPage.tsx       # 总体架构 — 总览对比 + 模块分析
 │       ├── VLLMPage.tsx           # vLLM — PagedAttention + 核心模块
 │       ├── VLLMArchPage.tsx       # vLLM Arch — V1 架构详解
@@ -81,15 +91,21 @@ xiaoxuanfeng/
 │       ├── CosmosFrameworkPage.tsx # Cosmos-Framework — NVIDIA 世界模型训练基础设施
 │       ├── InferFlux3DPage.tsx     # 3D 可视化容器页（MiMo-V2.5 模型结构）
 │       ├── VisualizerPage.tsx      # 交互式可视化容器页（Transformer / 业务流程 / 架构对比）
+│       ├── aiinfra/AIInfraHomePage.tsx      # AIInfra 知识库首页 — Hero + 分类卡片 + 统计
+│       ├── aiinfra/ModuleLandingPage.tsx    # 模块落地页（前置知识/CUDA/分布式/推理优化）
+│       ├── aiinfra/AIInfraGuidePage.tsx     # 指南详情（面包屑 + MarkdownView + 上下篇）
+│       ├── aiinfra/InterviewIndexPage.tsx   # 面试宝典索引（tier→公司分组）
+│       ├── aiinfra/InterviewDetailPage.tsx  # 面试题详情
+│       ├── aiinfra/UpdateLogPage.tsx        # 更新日志
 │       └── LoginPage.tsx           # （已移除 — /login 重定向首页）
 ```
 
 ## 侧边栏结构
 
-侧边栏顶部 Tab 切换三大板块（路径会自动跟随，直接输入 URL 也会切到对应板块）：
+侧边栏**跟随顶部菜单联动**：点顶部哪个区段，左侧就显示哪个区段的子目录（知识库类顶部项显示 AIInfra 分类章节树，LLM推理 / DeepInfer / 自动驾驶 显示各自模块目录）。直接输入 URL 或站内跳转也会自动切到对应子目录并展开当前章节：
 
 ```
-┌─ LLM 推理 ──────────────────────────────┐
+┌─ LLM 推理（区段侧栏）─────────────────┐
 首页
 总体架构
 vLLM
@@ -135,7 +151,7 @@ nano-vLLM → DeepInfer
 └── vLLM P/D 分离模拟器 (external)
 └────────────────────────────────────────┘
 
-┌─ DeepInfer ─────────────────────────────┐
+┌─ DeepInfer（区段侧栏）─────────────────┐
 DeepInfer 剖面
 ├── 总览（整机剖面）
 ├── 请求与调度
@@ -163,7 +179,7 @@ mini-DeepInfer 教学引擎
     └── 十四 发出去了，不等于已提交
 └────────────────────────────────────────┘
 
-┌─ 自动驾驶 ──────────────────────────────┐
+┌─ 自动驾驶（区段侧栏）─────────────────┐
 首页
 总体架构
 训练框架
@@ -177,6 +193,27 @@ mini-DeepInfer 教学引擎
 └── Cosmos-Framework
 └────────────────────────────────────────┘
 ```
+
+### AIInfra 知识库区段
+
+顶部「知识库」对应嵌入的 [AIInfraGuide](https://github.com/caomaolufei/AIInfraGuide) 知识库（108 篇教程 + 181 篇面试题 + 更新日志），侧边栏按「分类 → 章节 → 文章」动态生成（分类头为彩色圆点）；点顶部「前置知识 / CUDA / 分布式 / 推理优化」时，侧边栏聚焦对应分类的章节树：
+
+```
+AI Infra 知识库（/aiinfra）
+├── 知识库首页            (/aiinfra)
+├── AI Infra 学习路线
+├── 前置知识 (N)
+│   ├── 第1章：编程语言基础
+│   ├── 第2章：数学基础
+│   └── …（按章节分组，导航自动展开当前章节）
+├── CUDA 算子优化 (N)
+├── 分布式训练 (N)
+├── 推理优化 (N)
+├── 面试宝典             (/aiinfra/interview，按 tier→公司分组)
+└── 更新日志             (/aiinfra/blog/update-log)
+```
+
+文章支持 **KaTeX 公式**、**Mermaid 图（可缩放拖拽）**、代码块**一键复制**、图片懒加载与「参考资料」小节聚合，markdown 里原有的 `/AIInfraGuide/<prefix>/<id>` 站内链接自动改写为本站路由。
 
 ## 内容覆盖
 
@@ -434,7 +471,9 @@ mini-DeepInfer 教学引擎
 - **样式方案**: Tailwind CSS 4
 - **图表渲染**: Mermaid.js（支持缩放/拖拽）
 - **路由**: React Router 7
-- **页面导出**: html2pdf.js + turndown（PDF/HTML/Markdown）
+- **页面导出**: html2canvas-pro + jsPDF（PDF）+ turndown（HTML/Markdown）
+- **Markdown 渲染**: marked 16 + KaTeX + DOMPurify（AIInfra 文章管线）
+- **主题**: VitePress 设计令牌（CSS 变量）+ `.dark` 深色模式（localStorage + 系统偏好）
 - **内容来源**: 路由级代码分割 + iframe 嵌入 `public/` 下静态站（DeepInfer 剖面 / 3D 可视化）
 
 ## 构建部署

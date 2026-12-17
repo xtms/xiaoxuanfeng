@@ -146,7 +146,7 @@ flowchart TB
   DECODER --> LINEAR --> SOFTMAX --> PROB
       `} />
 
-      <p className="text-center text-sm text-gray-500">▲ Figure 1: The Transformer — model architecture.</p>
+      <p className="text-center text-sm" style={{ color: 'var(--vp-c-text-3)' }}>▲ Figure 1: The Transformer — model architecture.</p>
 
       <h3>3.1 Encoder and Decoder Stacks</h3>
 
@@ -239,7 +239,7 @@ flowchart LR
   end
       `} />
 
-      <p className="text-center text-sm text-gray-500">▲ Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.</p>
+      <p className="text-center text-sm" style={{ color: 'var(--vp-c-text-3)' }}>▲ Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.</p>
 
       <p>
         The two most commonly used attention functions are additive attention, and dot-product (multiplicative)

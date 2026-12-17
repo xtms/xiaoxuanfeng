@@ -61,6 +61,12 @@ const Pi0Page = lazy(() => import('./pages/Pi0Page').then((m) => ({ default: m.P
 const MTRPage = lazy(() => import('./pages/MTRPage').then((m) => ({ default: m.MTRPage })));
 const UniADPage = lazy(() => import('./pages/UniADPage').then((m) => ({ default: m.UniADPage })));
 const CosmosFrameworkPage = lazy(() => import('./pages/CosmosFrameworkPage').then((m) => ({ default: m.CosmosFrameworkPage })));
+const AIInfraHomePage = lazy(() => import('./pages/aiinfra/AIInfraHomePage').then((m) => ({ default: m.AIInfraHomePage })));
+const ModuleLandingPage = lazy(() => import('./pages/aiinfra/ModuleLandingPage').then((m) => ({ default: m.ModuleLandingPage })));
+const AIInfraGuidePage = lazy(() => import('./pages/aiinfra/AIInfraGuidePage').then((m) => ({ default: m.AIInfraGuidePage })));
+const InterviewIndexPage = lazy(() => import('./pages/aiinfra/InterviewIndexPage').then((m) => ({ default: m.InterviewIndexPage })));
+const InterviewDetailPage = lazy(() => import('./pages/aiinfra/InterviewDetailPage').then((m) => ({ default: m.InterviewDetailPage })));
+const UpdateLogPage = lazy(() => import('./pages/aiinfra/UpdateLogPage').then((m) => ({ default: m.UpdateLogPage })));
 
 export default function App() {
   return (
@@ -123,6 +129,13 @@ export default function App() {
             <Route path="/auto-drive/mtr" element={<MTRPage />} />
             <Route path="/auto-drive/uniad" element={<UniADPage />} />
             <Route path="/auto-drive/cosmos-framework" element={<CosmosFrameworkPage />} />
+            {/* AIInfra 知识库（嵌入 AIInfraGuide 内容） */}
+            <Route path="/aiinfra" element={<AIInfraHomePage />} />
+            <Route path="/aiinfra/interview" element={<InterviewIndexPage />} />
+            <Route path="/aiinfra/interview/:id" element={<InterviewDetailPage />} />
+            <Route path="/aiinfra/blog/update-log" element={<UpdateLogPage />} />
+            <Route path="/aiinfra/:prefix" element={<ModuleLandingPage />} />
+            <Route path="/aiinfra/:prefix/*" element={<AIInfraGuidePage />} />
             <Route path="/model-structure-3d" element={
               <InferFlux3DPage
                 title="MiMo-V2.5 模型结构 3D"

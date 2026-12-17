@@ -80,7 +80,7 @@ flowchart LR
   end
       `} />
 
-      <p className="text-center text-sm text-gray-500">▲ 上：基础 RNN 架构（等长序列） | 下：编码器-解码器架构（不等长序列）</p>
+      <p className="text-center text-sm" style={{ color: 'var(--vp-c-text-3)' }}>▲ 上：基础 RNN 架构（等长序列） | 下：编码器-解码器架构（不等长序列）</p>
 
       <h2>2. 摘要与引言</h2>
       <p>
@@ -208,7 +208,7 @@ flowchart LR
   end
       `} />
 
-      <p className="text-center text-sm text-gray-500">▲ 论文图 2(左)：放缩点乘注意力 (Scaled Dot-Product Attention)</p>
+      <p className="text-center text-sm" style={{ color: 'var(--vp-c-text-3)' }}>▲ 论文图 2(左)：放缩点乘注意力 (Scaled Dot-Product Attention)</p>
 
       <MermaidDiagram chart={`
 flowchart LR
@@ -230,7 +230,7 @@ flowchart LR
   end
       `} />
 
-      <p className="text-center text-sm text-gray-500">▲ 论文图 2(右)：多头注意力 (Multi-Head Attention)</p>
+      <p className="text-center text-sm" style={{ color: 'var(--vp-c-text-3)' }}>▲ 论文图 2(右)：多头注意力 (Multi-Head Attention)</p>
 
       <p>
         我们先来看看 Q, K, V 在刚刚那个例子里究竟是什么。K 比较好理解，K 其实就是 key 向量的数组，也就是：
@@ -321,7 +321,7 @@ flowchart LR
   T5 --> ATT
       `} />
 
-      <p className="text-center text-sm text-gray-500">▲ 自注意力示例："简访问非洲"中"问"字的语义消歧</p>
+      <p className="text-center text-sm" style={{ color: 'var(--vp-c-text-3)' }}>▲ 自注意力示例："简访问非洲"中"问"字的语义消歧</p>
 
       <Callout type="info">
         <strong>小结：</strong>从上一节中，我们知道了注意力其实就是全局信息查询。而在这一节，我们知道了注意力的一种应用：通过让一句话中的每个单词去向其他单词查询信息，我们能为每一个单词生成一个更有意义的向量表示。
@@ -424,7 +424,7 @@ flowchart TB
   DECODER --> LINEAR --> SOFTMAX --> PROB
       `} />
 
-      <p className="text-center text-sm text-gray-500">▲ 论文图 1：Transformer 模型架构</p>
+      <p className="text-center text-sm" style={{ color: 'var(--vp-c-text-3)' }}>▲ 论文图 1：Transformer 模型架构</p>
       <p>
         我们现在仅知道多头注意力模块的原理，对模型主干中的三个模块还有疑问：
       </p>
@@ -512,7 +512,7 @@ flowchart LR
   end
       `} />
 
-      <p className="text-center text-sm text-gray-500">▲ 编码器-解码器注意力机制：每个输出单词关注所有输入单词</p>
+      <p className="text-center text-sm" style={{ color: 'var(--vp-c-text-3)' }}>▲ 编码器-解码器注意力机制：每个输出单词关注所有输入单词</p>
 
       <CodeBlock code={`# 掩码矩阵 (上三角为 -∞)，序列长度 n=4:
 mask = [[  0, -∞, -∞, -∞],   # 位置 0 只能看到自己
