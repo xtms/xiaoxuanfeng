@@ -20,7 +20,8 @@ xiaoxuanfeng/
 ├── vite.config.ts
 ├── public/
 │   ├── inferflux/                 # 3D / 交互可视化静态页（模型结构、Transformer、P/D 模拟器等）
-│   └── deepinfer-explained/       # DeepInfer 剖面静态站（8 个 HTML 教学页，无构建依赖）
+│   ├── deepinfer-explained/       # DeepInfer 剖面静态站（8 个 HTML 教学页，无构建依赖）
+│   └── images/                    # AIInfra 知识库文章配图（120+ 张，含 quantization / inference-engine 等 5 个子目录）
 ├── src/
 │   ├── main.tsx                   # 应用入口
 │   ├── App.tsx                    # 路由配置（60+ 条，无登录守卫，/login 重定向首页）
@@ -46,6 +47,8 @@ xiaoxuanfeng/
 │   │   ├── metadata.ts            # 分类/模块/面试 tier 元数据与 URL 映射
 │   │   ├── sidebar.ts             # 动态生成 AIInfra 侧边栏（分类→章节→文章）
 │   │   └── types.ts / frontmatter.ts / grouping.ts
+│   ├── data/vllmQuickStart.ts     # vLLM 快速入门页文章数据（知乎专栏抓取）
+│   ├── utils/export.ts            # 页面导出工具（PDF / HTML / Markdown）
 │   └── pages/
 │       ├── HomePage.tsx           # 首页 — AIInfraGuide 风格 Hero + 分类卡片 + 学习路径
 │       ├── OverviewPage.tsx       # 总体架构 — 总览对比 + 模块分析
